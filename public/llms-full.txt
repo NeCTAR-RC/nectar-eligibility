@@ -146,7 +146,7 @@ For users who are not eligible for an allocation, the following ARDC services re
 
 ## ARDC Nectar Member Organisations (by Node)
 
-Full list: https://support.ehelp.edu.au/support/solutions/articles/6000264341
+Full list: https://support.ehelp.edu.au/support/solutions/articles/6000193442
 
 ### Adelaide Node
 - Flinders University
@@ -154,15 +154,15 @@ Full list: https://support.ehelp.edu.au/support/solutions/articles/6000264341
 - South Australian Health and Medical Research Institute (SAHMRI)
 
 ### Intersect Node
+- Adelaide University
 - Australian Catholic University (ACU)
 - University of Canberra (UC)
-- Deakin University
+- Flinders University
 - La Trobe University
 - University of New England (UNE)
 - The University of New South Wales (UNSW)
+- University of Technology Sydney (UTS)
 - Western Sydney University (WSU)
-- Sax Institute
-- Sirca
 
 ### Melbourne Node
 - The University of Melbourne (UoM)

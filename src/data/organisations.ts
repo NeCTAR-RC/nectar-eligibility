@@ -23,7 +23,6 @@ export const organisations: Organisation[] = [
   },
   { id: "centre-for-eye-research", name: "Centre for Eye Research (CERA)" },
   { id: "curtin-university", name: "Curtin University" },
-  { id: "deakin-university", name: "Deakin University" },
   { id: "edith-cowan-university", name: "Edith Cowan University (ECU)" },
   { id: "flinders-university", name: "Flinders University" },
   { id: "griffith-university", name: "Griffith University" },
@@ -47,12 +46,10 @@ export const organisations: Organisation[] = [
     id: "queensland-university-of-technology",
     name: "Queensland University of Technology (QUT)",
   },
-  { id: "sax-institute", name: "Sax Institute" },
   {
     id: "peter-maccallum-oncology",
     name: "Sir Peter MacCallum Department of Oncology",
   },
-  { id: "sirca", name: "Sirca" },
   {
     id: "sahmri",
     name: "South Australian Health and Medical Research Institute (SAHMRI)",
@@ -100,6 +97,10 @@ export const organisations: Organisation[] = [
     name: "University of Southern Queensland (UniSQ)",
   },
   { id: "university-of-tasmania", name: "University of Tasmania (UTAS)" },
+  {
+    id: "university-of-technology-sydney",
+    name: "University of Technology Sydney (UTS)",
+  },
   {
     id: "university-of-the-sunshine-coast",
     name: "University of the Sunshine Coast (UniSC)",

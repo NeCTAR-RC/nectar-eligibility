@@ -5,7 +5,7 @@ export const MEMBER_ORGANISATION_DESCRIPTION = (
   <>
     View the{" "}
     <a
-      href="https://support.ehelp.edu.au/support/solutions/articles/6000264341"
+      href="https://support.ehelp.edu.au/support/solutions/articles/6000193442"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Full list of ARDC Nectar member organisations (opens in new tab)"

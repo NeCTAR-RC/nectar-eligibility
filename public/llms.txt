@@ -59,7 +59,7 @@ Question: "Are you (or your collaborators) affiliated with an ARDC Nectar member
 - If YES, the outcome is Local Allocation
 - If NO, the outcome is Not Eligible
 
-View the full list of ARDC Nectar member organisations: https://support.ehelp.edu.au/support/solutions/articles/6000264341
+View the full list of ARDC Nectar member organisations: https://support.ehelp.edu.au/support/solutions/articles/6000193442
 
 ## Outcomes
 
@@ -141,13 +141,11 @@ The following organisations are ARDC Nectar member organisations. If you are aff
 - South Australian Health and Medical Research Institute (SAHMRI)
 - Australian Catholic University (ACU)
 - University of Canberra (UC)
-- Deakin University
 - La Trobe University
 - University of New England (UNE)
 - The University of New South Wales (UNSW)
+- University of Technology Sydney (UTS)
 - Western Sydney University (WSU)
-- Sax Institute
-- Sirca
 - The University of Melbourne (UoM)
 - The Florey Institute of Neuroscience and Mental Health (The Florey)
 - Bionics Institute
