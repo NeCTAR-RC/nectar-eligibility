@@ -57,7 +57,7 @@ export const organisations: Organisation[] = [
   { id: "southern-cross-university", name: "Southern Cross University (SCU)" },
   {
     id: "st-vincents-hospital-melbourne",
-    name: "St Vincent Hospital Melbourne (SVHM)",
+    name: "St Vincent's Hospital Melbourne (SVHM)",
   },
   {
     id: "swinburne-university-of-technology",

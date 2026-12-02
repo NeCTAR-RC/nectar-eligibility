@@ -151,7 +151,7 @@ The following organisations are ARDC Nectar member organisations. If you are aff
 - Bionics Institute
 - Centre for Eye Research (CERA)
 - Sir Peter MacCallum Department of Oncology
-- St Vincent Hospital Melbourne (SVHM)
+- St Vincent's Hospital Melbourne (SVHM)
 - The Walter and Eliza Hall Institute of Medical Research (WEHI)
 - Metabolomics Australia (MA)
 - Murdoch Children's Research Institute (MCRI)

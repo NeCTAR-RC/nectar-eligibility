@@ -170,7 +170,7 @@ Full list: https://support.ehelp.edu.au/support/solutions/articles/6000193442
 - Bionics Institute
 - Centre for Eye Research (CERA)
 - Sir Peter MacCallum Department of Oncology
-- St Vincent Hospital Melbourne (SVHM)
+- St Vincent's Hospital Melbourne (SVHM)
 - The Walter and Eliza Hall Institute of Medical Research (WEHI)
 - Metabolomics Australia (MA)
 - Murdoch Children's Research Institute (MCRI)
