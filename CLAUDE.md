@@ -103,7 +103,7 @@ Some GEO surfaces auto-sync; the rest are MANUAL and silently rot if you forget 
 1. **Eligibility rules/flow change** (`src/store/flowEngine.ts`): update the decision tree in `llms.txt` and `llms-full.txt`, the JSON-LD in `index.html`, and the branch wording plus question numbers in `StaticRules.tsx`. Its question, option, and outcome text auto-syncs, but the hand-written branch narrative does not.
 2. **Assessment questions/options change** (`src/data/assessment/*.ts`): Update the corresponding steps in `llms.txt` and `llms-full.txt`.
 3. **Outcome descriptions or requirements change** (`src/data/eligibilityInfo.tsx`, `src/data/result/`): Update the Outcomes section in both `llms.txt` and `llms-full.txt`, and FAQ answers in the JSON-LD.
-4. **Member organisations change** (`src/data/organisations.ts`): Update the member organisations list in `llms.txt` (flat list) and `llms-full.txt` (grouped by node).
+4. **Member organisations change** (`src/data/organisations.ts`): Update the member organisations list in `llms.txt` (flat list) and `llms-full.txt` (grouped by node), and the member organisations FAQ answer in the JSON-LD in `index.html`, which names example organisations per node. If the support article that holds the full list moves to a new address, update its link in all four places: `src/data/assessment/memberOrganisation.tsx`, `llms.txt`, `llms-full.txt`, and the same JSON-LD answer.
 5. **Services change** (`src/data/result/eligibleServices.ts`): Update the services section in both `llms.txt` and `llms-full.txt`.
 
 Source of truth for content: `src/data/` files. Source of truth for logic: `src/store/flowEngine.ts`.
