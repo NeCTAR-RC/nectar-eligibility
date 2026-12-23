@@ -38,7 +38,6 @@ export interface AssessmentAnswers {
 export interface AssessmentState {
   sessionId: string | null;
   answers: AssessmentAnswers;
-  outcome: EligibilityOutcome | null;
   sessionExpired: boolean;
 }
 
@@ -47,7 +46,6 @@ export interface AssessmentActions {
     key: K,
     value: AssessmentAnswers[K],
   ) => void;
-  setOutcome: (outcome: EligibilityOutcome | null) => void;
   startOver: () => void;
   initSession: (sessionId: string) => void;
   setSessionExpired: (expired: boolean) => void;

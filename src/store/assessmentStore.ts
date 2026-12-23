@@ -1,13 +1,16 @@
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
-import type { AssessmentState, AssessmentActions } from "./types";
-import { INITIAL_ANSWERS, replayAnswers } from "./flowEngine";
+import type {
+  AssessmentState,
+  AssessmentActions,
+  EligibilityOutcome,
+} from "./types";
+import { INITIAL_ANSWERS, replayAnswers, resolveOutcome } from "./flowEngine";
 import { saveToStorage, loadFromStorage } from "./persistence";
 
 const INITIAL_STATE: AssessmentState = {
   sessionId: null,
   answers: { ...INITIAL_ANSWERS },
-  outcome: null,
   sessionExpired: false,
 };
 
@@ -19,11 +22,6 @@ export const useAssessmentStore = create<AssessmentState & AssessmentActions>()(
       set((state) => {
         (state.answers[key] as typeof value) = value;
         state.sessionExpired = false;
-      }),
-
-    setOutcome: (outcome) =>
-      set((state) => {
-        state.outcome = outcome;
       }),
 
     startOver: () =>
@@ -42,13 +40,24 @@ export const useAssessmentStore = create<AssessmentState & AssessmentActions>()(
         const stored = loadFromStorage(sessionId);
         if (stored) {
           const merged = { ...INITIAL_ANSWERS, ...stored };
-          const { outcome, trimmedAnswers } = replayAnswers(merged);
-          return { sessionId, answers: trimmedAnswers, outcome };
+          const { trimmedAnswers } = replayAnswers(merged);
+          return { sessionId, answers: trimmedAnswers };
         }
         return { ...INITIAL_STATE, sessionId, answers: { ...INITIAL_ANSWERS } };
       }),
   })),
 );
+
+/**
+ * The eligibility outcome of the current answers, or null while they do not
+ * reach one yet. Worked out on every read rather than stored, so it follows
+ * an answer that changed without Continue (browser Back, edit, Forward).
+ */
+export function selectOutcome(
+  state: AssessmentState,
+): EligibilityOutcome | null {
+  return resolveOutcome(state.answers);
+}
 
 useAssessmentStore.subscribe((state) => {
   if (state.sessionId) {

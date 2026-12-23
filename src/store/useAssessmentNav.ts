@@ -80,33 +80,25 @@ export function useAssessmentNav() {
       sessionId,
     );
 
-    if (nextStepId === "eligibility-info" || nextStepId === "result") {
-      useAssessmentStore.getState().setOutcome(resolveOutcome(answers));
-    }
+    const outcome = resolveOutcome(answers);
 
     // Eligibility info is where users see their outcome, so treat arrival as
     // assessment completion. Firing here (rather than on departure) means
     // users who see their outcome but abandon before acknowledging the
     // requirements are still counted.
-    if (nextStepId === "eligibility-info") {
-      const outcome = useAssessmentStore.getState().outcome;
-      if (outcome) {
-        trackAssessmentComplete(
-          outcome,
-          [...stepHistory, currentStepId, nextStepId],
-          sessionId,
-        );
-      }
+    if (nextStepId === "eligibility-info" && outcome) {
+      trackAssessmentComplete(
+        outcome,
+        [...stepHistory, currentStepId, nextStepId],
+        sessionId,
+      );
     }
 
     // Reaching the result page (past the requirements gate) is the engagement
     // signal. Fire here rather than from the result page's mount effect so
     // analytics-event firing for assessment lifecycle stays in one place.
-    if (nextStepId === "result") {
-      const outcome = useAssessmentStore.getState().outcome;
-      if (outcome) {
-        trackResultViewed(outcome, sessionId);
-      }
+    if (nextStepId === "result" && outcome) {
+      trackResultViewed(outcome, sessionId);
     }
 
     if (isFirstStep) {
@@ -133,7 +125,7 @@ export function useAssessmentNav() {
 
   function handleStartOver() {
     if (sessionId) {
-      const outcome = useAssessmentStore.getState().outcome;
+      const outcome = resolveOutcome(answers);
       if (currentStepId === "result" && outcome) {
         trackAssessmentRestarted(outcome, sessionId);
       } else {

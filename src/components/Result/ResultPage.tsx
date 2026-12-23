@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Button, Link } from "@ardc-ui/react";
-import { useAssessmentStore } from "../../store/assessmentStore";
+import { useAssessmentStore, selectOutcome } from "../../store/assessmentStore";
 import { useAssessmentNav } from "../../store/useAssessmentNav";
 import { OUTCOME_ACTIONS } from "../../data/result/actions";
 import { downloadPdf } from "../../pdf/html2pdf/downloadPdf";
@@ -13,8 +13,12 @@ import AssessmentPath from "./AssessmentPath";
 import FeedbackSection from "./FeedbackSection";
 import styles from "./ResultPage.module.scss";
 
-export default function ResultPage() {
-  const outcome = useAssessmentStore((s) => s.outcome);
+interface Props {
+  headingRef: React.RefObject<HTMLHeadingElement | null>;
+}
+
+export default function ResultPage({ headingRef }: Props) {
+  const outcome = useAssessmentStore(selectOutcome);
   const answers = useAssessmentStore((s) => s.answers);
   const { sessionId, stepHistory, handleStartOver } = useAssessmentNav();
   const downloadBtnRef = useRef<HTMLButtonElement>(null);
@@ -52,6 +56,7 @@ export default function ResultPage() {
   return (
     <>
       <PageShell
+        headingRef={headingRef}
         title="Assessment Summary"
         subtitle="You have completed the assessment for resource allocation and services on the ARDC Nectar Research Cloud. Based on the information you provided, the following recommendations and options are available to you."
       >

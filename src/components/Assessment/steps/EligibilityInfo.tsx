@@ -1,5 +1,8 @@
 import { CheckboxGroup, CheckboxGroupItem } from "@ardc-ui/react";
-import { useAssessmentStore } from "../../../store/assessmentStore";
+import {
+  useAssessmentStore,
+  selectOutcome,
+} from "../../../store/assessmentStore";
 import { ELIGIBILITY_INFO_CONTENT } from "../../../data/eligibilityInfo";
 import CheckIcon from "../../../assets/icons/CheckIcon";
 import XIcon from "../../../assets/icons/XIcon";
@@ -16,7 +19,7 @@ const OUTCOME_ICONS = {
 };
 
 export default function EligibilityInfo({ headingRef }: Props) {
-  const outcome = useAssessmentStore((s) => s.outcome);
+  const outcome = useAssessmentStore(selectOutcome);
   const acknowledged = useAssessmentStore(
     (s) => s.answers.acknowledgedRequirements,
   );

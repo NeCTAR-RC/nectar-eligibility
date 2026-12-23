@@ -68,7 +68,7 @@ export default function AssessmentPage() {
   }, [currentStepId]);
 
   if (currentStepId === "result") {
-    return <ResultPage />;
+    return <ResultPage headingRef={headingRef} />;
   }
 
   const StepComponent = STEP_COMPONENTS[currentStepId];

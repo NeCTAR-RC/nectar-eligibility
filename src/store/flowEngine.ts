@@ -115,14 +115,15 @@ export function hasAnswerForStep(
 export interface ReplayResult {
   currentStepId: StepId;
   stepHistory: StepId[];
-  outcome: EligibilityOutcome | null;
   trimmedAnswers: AssessmentAnswers;
 }
 
 /**
  * Replays answers through the flow logic from step 1 to derive
- * the current step, history, outcome, and trimmed answers.
+ * the current step, history, and trimmed answers.
  * Stops at the first step without a valid answer.
+ * The outcome of a replay is `resolveOutcome(trimmedAnswers)`; it is null
+ * until the replay reaches eligibility info.
  */
 export function replayAnswers(answers: AssessmentAnswers): ReplayResult {
   const stepHistory: StepId[] = [];
@@ -144,12 +145,7 @@ export function replayAnswers(answers: AssessmentAnswers): ReplayResult {
     trimmedAnswers.acknowledgedRequirements = true;
   }
 
-  const outcome =
-    currentStepId === "eligibility-info" || currentStepId === "result"
-      ? resolveOutcome(trimmedAnswers)
-      : null;
-
-  return { currentStepId, stepHistory, outcome, trimmedAnswers };
+  return { currentStepId, stepHistory, trimmedAnswers };
 }
 
 /**

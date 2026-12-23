@@ -1,4 +1,5 @@
 import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 import {
   selectRole,
   clickToggle,
@@ -10,7 +11,25 @@ import {
   startOver,
   completeNotEligiblePath,
   completeNationalPath,
+  completeLocalPath,
 } from "./helpers";
+
+const LOCAL_RESULT = "You may be eligible for a local allocation.";
+const NOT_ELIGIBLE_RESULT =
+  "You are not eligible for an allocation on the Nectar Cloud.";
+
+/** Role -> AU Yes -> None funding -> Member org Yes -> eligibility info. */
+async function reachLocalEligibilityInfo(page: Page) {
+  await selectRole(page, "Researcher");
+  await clickContinue(page);
+  await clickToggle(page, "Yes");
+  await clickContinue(page);
+  await checkFunding(page, /None of the above/i);
+  await clickContinue(page);
+  await clickToggle(page, "Yes");
+  await clickContinue(page);
+  await expectHeading(page, LOCAL_RESULT);
+}
 
 test.describe("Button states", () => {
   test("Previous is disabled on first step", async ({ page }) => {
@@ -139,6 +158,64 @@ test.describe("Back navigation", () => {
     await clickToggle(page, "No");
     await clickContinue(page);
     await expectHeading(page, /not eligible for an allocation/i);
+  });
+});
+
+test.describe("Browser history", () => {
+  // Browser Back and Forward skip the Continue button, so the result shown
+  // after Forward must come from the answers as they are now.
+  test("eligibility info follows an answer changed before Forward", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await reachLocalEligibilityInfo(page);
+
+    await page.goBack();
+    await expectHeading(page, /ARDC Nectar member organisation/i);
+    await clickToggle(page, "No");
+    await page.goForward();
+
+    expectPath(
+      page,
+      "/australian-affiliation/funding-source/member-organisation/eligibility-info",
+    );
+    await expectHeading(page, NOT_ELIGIBLE_RESULT);
+    await expect(page.getByRole("heading", { name: LOCAL_RESULT })).toHaveCount(
+      0,
+    );
+  });
+
+  test("summary follows an answer changed before Forward", async ({ page }) => {
+    await page.goto("/");
+    // Exact match: the assessment path section repeats parts of the wording.
+    const resultText = (text: string) =>
+      page.locator("main").getByText(text, { exact: true });
+
+    await completeLocalPath(page, "Researcher");
+    await expectHeading(page, "Assessment Summary");
+    await expect(resultText(LOCAL_RESULT)).toBeVisible();
+
+    await page.goBack();
+    await page.goBack();
+    await expectHeading(page, /ARDC Nectar member organisation/i);
+    await clickToggle(page, "No");
+    await page.goForward();
+    await page.goForward();
+
+    await expectHeading(page, "Assessment Summary");
+    await expect(resultText(NOT_ELIGIBLE_RESULT)).toBeVisible();
+    await expect(resultText(LOCAL_RESULT)).toHaveCount(0);
+  });
+});
+
+test.describe("Focus management", () => {
+  test("continuing to the summary focuses its heading", async ({ page }) => {
+    await page.goto("/");
+    await completeLocalPath(page, "Researcher");
+
+    await expect(
+      page.getByRole("heading", { name: "Assessment Summary", level: 1 }),
+    ).toBeFocused();
   });
 });
 

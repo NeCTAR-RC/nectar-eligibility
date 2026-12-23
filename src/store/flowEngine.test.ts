@@ -296,7 +296,7 @@ describe("replayAnswers", () => {
     const result = replayAnswers(makeAnswers({ role: "researcher" }));
     expect(result.currentStepId).toBe("australian-affiliation");
     expect(result.stepHistory).toEqual(["professional-role"]);
-    expect(result.outcome).toBeNull();
+    expect(resolveOutcome(result.trimmedAnswers)).toBeNull();
   });
 
   it("replays national allocation path (AU yes + real funding)", () => {
@@ -309,7 +309,7 @@ describe("replayAnswers", () => {
       }),
     );
     expect(result.currentStepId).toBe("result");
-    expect(result.outcome).toBe("national");
+    expect(resolveOutcome(result.trimmedAnswers)).toBe("national");
     expect(result.stepHistory).toEqual([
       "professional-role",
       "australian-affiliation",
@@ -329,7 +329,7 @@ describe("replayAnswers", () => {
       }),
     );
     expect(result.currentStepId).toBe("result");
-    expect(result.outcome).toBe("national");
+    expect(resolveOutcome(result.trimmedAnswers)).toBe("national");
     expect(result.stepHistory).toEqual([
       "professional-role",
       "australian-affiliation",
@@ -350,7 +350,7 @@ describe("replayAnswers", () => {
       }),
     );
     expect(result.currentStepId).toBe("result");
-    expect(result.outcome).toBe("local");
+    expect(resolveOutcome(result.trimmedAnswers)).toBe("local");
     expect(result.stepHistory).toEqual([
       "professional-role",
       "australian-affiliation",
@@ -370,7 +370,7 @@ describe("replayAnswers", () => {
       }),
     );
     expect(result.currentStepId).toBe("result");
-    expect(result.outcome).toBe("not-eligible");
+    expect(resolveOutcome(result.trimmedAnswers)).toBe("not-eligible");
     expect(result.stepHistory).toEqual([
       "professional-role",
       "australian-affiliation",
@@ -390,7 +390,7 @@ describe("replayAnswers", () => {
       }),
     );
     expect(result.currentStepId).toBe("result");
-    expect(result.outcome).toBe("not-eligible");
+    expect(resolveOutcome(result.trimmedAnswers)).toBe("not-eligible");
     expect(result.stepHistory).toEqual([
       "professional-role",
       "australian-affiliation",
@@ -412,7 +412,7 @@ describe("replayAnswers", () => {
       }),
     );
     expect(result.currentStepId).toBe("result");
-    expect(result.outcome).toBe("local");
+    expect(resolveOutcome(result.trimmedAnswers)).toBe("local");
     expect(result.stepHistory).toEqual([
       "professional-role",
       "australian-affiliation",
@@ -434,7 +434,7 @@ describe("replayAnswers", () => {
       }),
     );
     expect(result.trimmedAnswers.aucklandAffiliation).toBeNull();
-    expect(result.outcome).toBe("national");
+    expect(resolveOutcome(result.trimmedAnswers)).toBe("national");
   });
 
   it("trims member org answer when has real funding", () => {
@@ -449,4 +449,72 @@ describe("replayAnswers", () => {
     );
     expect(result.trimmedAnswers.memberOrganisation).toBeNull();
   });
+
+  // The store keeps no outcome; a restored session reads it from the
+  // trimmed answers, so it must stay null until the replay reaches
+  // eligibility info.
+  it.each<[Partial<AssessmentAnswers>, string, string | null]>([
+    [{ role: "researcher" }, "australian-affiliation", null],
+    [
+      { role: "researcher", australianAffiliation: "no" },
+      "auckland-affiliation",
+      null,
+    ],
+    [
+      {
+        role: "researcher",
+        australianAffiliation: "no",
+        aucklandAffiliation: "no",
+      },
+      "eligibility-info",
+      "not-eligible",
+    ],
+    [
+      { role: "researcher", australianAffiliation: "yes" },
+      "funding-source",
+      null,
+    ],
+    [
+      {
+        role: "researcher",
+        australianAffiliation: "yes",
+        funding: ["none-of-the-above"],
+      },
+      "member-organisation",
+      null,
+    ],
+    [
+      {
+        role: "researcher",
+        australianAffiliation: "yes",
+        funding: ["none-of-the-above"],
+        memberOrganisation: "yes",
+      },
+      "eligibility-info",
+      "local",
+    ],
+    [
+      { role: "researcher", australianAffiliation: "yes", funding: ["ncris"] },
+      "eligibility-info",
+      "national",
+    ],
+    [
+      // A member organisation answer left over from an abandoned branch
+      // is trimmed, so it cannot give an outcome before funding is answered.
+      {
+        role: "researcher",
+        australianAffiliation: "yes",
+        memberOrganisation: "yes",
+      },
+      "funding-source",
+      null,
+    ],
+  ])(
+    "replay of %o stops at %s with outcome %s",
+    (answers, expectedStep, expectedOutcome) => {
+      const result = replayAnswers(makeAnswers(answers));
+      expect(result.currentStepId).toBe(expectedStep);
+      expect(resolveOutcome(result.trimmedAnswers)).toBe(expectedOutcome);
+    },
+  );
 });
